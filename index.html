@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Fazer login – Contas Google</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Roboto, Arial, sans-serif;
+    }
+
+    body {
+      background: #fff;
+      color: #202124;
+    }
+
+    .page {
+      max-width: 420px;
+      margin: 0 auto;
+      padding: 24px;
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .logo {
+      width: 92px;
+      margin: 20px 0;
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 400;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 16px;
+      color: #5f6368;
+      margin-bottom: 32px;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px 12px;
+      font-size: 16px;
+      margin-bottom: 12px;
+      border: 1px solid #dadce0;
+      border-radius: 4px;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #1a73e8;
+    }
+
+    .link {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 14px;
+      color: #1a73e8;
+      text-decoration: none;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 40px;
+    }
+
+    button {
+      background: #1a73e8;
+      color: #fff;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 4px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    /* ===== TELA DE SUCESSO ===== */
+
+    .success {
+      text-align: center;
+      margin-top: 100px;
+    }
+
+    .success .check {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 24px;
+      border-radius: 50%;
+      background: #1a73e8;
+      color: #fff;
+      font-size: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .success h1 {
+      font-size: 24px;
+      font-weight: 400;
+      margin-bottom: 8px;
+    }
+
+    .success p {
+      font-size: 16px;
+      color: #5f6368;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- TELA LOGIN -->
+  <div class="page active" id="loginPage">
+    <img class="logo"
+      src="https://www.gstatic.com/images/branding/googlelogo/2x/googlelogo_color_92x30dp.png">
+
+    <h1 id="titulo">Fazer login</h1>
+    <p class="subtitle" id="subtitulo">Use sua Conta Google</p>
+
+    <input type="text" id="email" placeholder="Email ou telefone">
+    <input type="password" id="senha" placeholder="Digite sua senha" style="display:none;">
+
+    <a href="#" class="link" id="linkAjuda">Esqueceu o email?</a>
+
+    <div class="actions">
+      <a href="#" class="link">Criar conta</a>
+      <button type="button" onclick="avancar()">Avançar</button>
+    </div>
+  </div>
+
+  <!-- TELA SUCESSO -->
+  <div class="page" id="successPage">
+    <div class="success">
+      <div class="check">✓</div>
+      <h1>Login concluído</h1>
+      <p>Você entrou na sua conta com sucesso.</p>
+    </div>
+  </div>
+
+  <script>
+    let etapa = 1;
+
+    function avancar() {
+      const email = document.getElementById("email");
+      const senha = document.getElementById("senha");
+
+      if (etapa === 1) {
+        if (email.value === "") return;
+
+        email.style.display = "none";
+        senha.style.display = "block";
+
+        document.getElementById("titulo").innerText = "Olá";
+        document.getElementById("subtitulo").innerText = email.value;
+        document.getElementById("linkAjuda").innerText = "Esqueceu a senha?";
+
+        etapa = 2;
+      } else {
+        if (senha.value === "") return;
+
+        // Mostra tela de sucesso
+        document.getElementById("loginPage").classList.remove("active");
+        document.getElementById("successPage").classList.add("active");
+      }
+    }
+  </script>
+
+</body>
+</html>
